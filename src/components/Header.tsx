@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onSelectSection }
       <div className="flex flex-wrap items-center md:items-start justify-between md:justify-end gap-x-5 gap-y-1 sm:gap-x-6 md:pt-1.5 md:shrink-0">
         <nav
           aria-label="Sections"
-          className="order-1 md:order-2 flex flex-row md:flex-col items-center md:items-end gap-4 md:gap-1 text-[14px] sm:text-[14.5px]"
+          className="order-1 md:order-3 flex flex-row md:flex-col items-center md:items-end gap-4 md:gap-1 text-[14px] sm:text-[14.5px]"
         >
           {NAV_ITEMS.map(({ id, label }) => {
             const active = activeSection === id;

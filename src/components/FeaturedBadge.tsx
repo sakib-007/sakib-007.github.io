@@ -10,7 +10,7 @@ export const FeaturedBadge: React.FC<FeaturedBadgeProps> = ({ onClick }) => {
       type="button"
       onClick={onClick}
       aria-haspopup="dialog"
-      aria-label="Watch the featured project: QueryCourier demo"
+      aria-label="Watch the featured project: Sendrow demo"
       className="group relative inline-flex items-center justify-center w-24 h-24 rounded-full cursor-pointer transition-transform duration-300 hover:scale-105"
     >
       <svg

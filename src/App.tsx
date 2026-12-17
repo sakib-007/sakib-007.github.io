@@ -63,7 +63,7 @@ export default function App() {
   const lightboxRef = useDialog<HTMLDivElement>(isLightboxOpen, closeLightbox);
 
   return (
-    <div className="min-h-dvh lg:h-dvh w-full bg-paper text-ink flex flex-col overflow-x-hidden lg:overflow-hidden selection:bg-ink selection:text-white">
+    <div className="min-h-dvh w-full bg-paper text-ink flex flex-col overflow-x-hidden selection:bg-ink selection:text-white">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:text-sm"
@@ -75,7 +75,7 @@ export default function App() {
 
       <main
         id="main"
-        className="flex-1 min-h-0 w-full px-5 sm:px-10 lg:px-12 pt-6 sm:pt-4 flex flex-col lg:flex-row items-stretch justify-between gap-y-10 scroll-mt-4"
+        className="flex-1 w-full px-5 sm:px-10 lg:px-12 pt-6 sm:pt-4 flex flex-col lg:flex-row items-stretch justify-between gap-y-10 scroll-mt-4"
       >
         <div key={activeSection} className="w-full lg:w-[58%] xl:w-[56%] flex flex-col justify-center lg:pb-2 z-10">
           {activeSection === 'journey' && <JourneySection />}
