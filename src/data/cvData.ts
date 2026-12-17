@@ -9,6 +9,7 @@ export const SITE_URL = 'https://sakib-007.github.io/';
 
 export const PERSONAL_INFO = {
   name: 'Sakib Hossain',
+  subtitle: 'AI Product and Data Crunching',
   role: 'AI Product Lead & Data Analytics Manager',
   employer: 'BRAC',
   tagline: 'I turn messy data into AI products people actually use.',

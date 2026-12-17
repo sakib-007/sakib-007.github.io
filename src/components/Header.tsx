@@ -36,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onSelectSection }
         </h1>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-0.5 text-[15px] sm:text-[16px]">
           <span className="font-semibold text-accent">
-            {PERSONAL_INFO.role}, {PERSONAL_INFO.employer}
+            {PERSONAL_INFO.subtitle}
           </span>
           <span className="text-neutral-600">
             {PERSONAL_INFO.location} ({PERSONAL_INFO.timezone})
