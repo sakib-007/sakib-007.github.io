@@ -1,5 +1,6 @@
 import React from 'react';
 import { PERSONAL_INFO, SELECTED_WORKS_DATA } from '../data/cvData';
+import { ArrowUpRight } from './Icons';
 
 export const SelectedWorksSection: React.FC = () => {
   return (
@@ -8,38 +9,31 @@ export const SelectedWorksSection: React.FC = () => {
       aria-labelledby="works-title"
       className="section-enter w-full h-full flex flex-col justify-center py-1 sm:py-2 lg:py-0 max-w-2xl xl:max-w-3xl"
     >
-      <p className="text-[12px] uppercase tracking-[0.22em] font-bold text-accent">Writing &amp; work</p>
-      <h2
-        id="works-title"
-        className="font-title text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-ink tracking-tight leading-tight mt-1 mb-3"
-      >
+      <h2 id="works-title" className="section-title">
         Essays on machine learning, and tools I’ve open-sourced
       </h2>
 
-      <ul className="flex flex-col gap-y-2.5">
+      <ul className="mt-6 border-b border-neutral-200">
         {SELECTED_WORKS_DATA.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="border-t border-neutral-200">
             <a
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block p-3 sm:p-3.5 border border-neutral-200 hover:border-ink transition-colors bg-neutral-50/50"
+              className="group grid sm:grid-cols-[7rem_1fr_auto] gap-x-4 py-4"
             >
-              <span className="flex items-center justify-between gap-2 mb-1 text-[11.5px] uppercase tracking-[0.14em] font-semibold text-neutral-600">
-                <span>
-                  <span className="text-accent font-bold">{item.platform}</span>
-                  <span className="text-neutral-300 mx-1.5" aria-hidden="true">·</span>
-                  {item.yearOrType}
-                </span>
-                <span className="text-ink normal-case tracking-normal text-[12px] font-bold group-hover:text-accent transition-colors" aria-hidden="true">
-                  Read ↗
-                </span>
+              <span className="text-[14px] leading-6 text-neutral-600">
+                <span className="font-semibold text-neutral-800 sm:block">{item.platform}</span>{' '}
+                {item.yearOrType}
               </span>
-              <span className="block font-title text-[15.5px] font-bold text-ink group-hover:text-accent transition-colors leading-snug">
-                {item.title}
+              <span>
+                <span className="block font-title text-[17px] font-bold text-ink group-hover:text-accent transition-colors leading-6">
+                  {item.title}
+                </span>
+                <span className="block text-[15px] text-neutral-700 leading-6">{item.description}</span>
               </span>
-              <span className="block text-[13px] text-neutral-700 leading-[1.5] mt-0.5">
-                {item.description}
+              <span className="hidden sm:block text-neutral-500 group-hover:text-accent transition-colors">
+                <ArrowUpRight />
               </span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -47,7 +41,7 @@ export const SelectedWorksSection: React.FC = () => {
         ))}
       </ul>
 
-      <p className="mt-3 text-[13px] text-neutral-600">
+      <p className="mt-5 text-[15px] text-neutral-600">
         More on{' '}
         <a href={PERSONAL_INFO.medium} target="_blank" rel="noopener noreferrer me" className="editorial-link font-semibold text-neutral-900">
           Medium

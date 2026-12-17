@@ -14,9 +14,9 @@ interface PortraitViewProps {
 
 export const PortraitView: React.FC<PortraitViewProps> = ({ onOpenLightbox, onOpenWork }) => {
   return (
-    <figure className="relative m-0 w-full h-full flex items-end justify-end">
+    <figure className="relative m-0 w-full h-full flex items-end [@media(max-height:820px)]:lg:items-start [@media(max-height:820px)]:lg:pt-10 justify-end">
       <div className="relative">
-        <div className="absolute -top-9 -left-6 sm:-top-11 sm:-left-11 z-30">
+        <div className="absolute -top-9 -left-4 sm:-top-11 sm:-left-11 z-30">
           <FeaturedBadge onClick={onOpenWork} />
         </div>
 
@@ -36,7 +36,7 @@ export const PortraitView: React.FC<PortraitViewProps> = ({ onOpenLightbox, onOp
               height={PORTRAIT_SRC.height}
               fetchPriority="high"
               decoding="async"
-              className="block w-auto h-auto max-h-[46vh] sm:max-h-[52vh] max-w-[78vw] sm:max-w-[420px] object-cover object-top bg-neutral-100 transition-[filter] duration-500 hover:contrast-110"
+              className="block w-auto h-auto sm:max-h-[72vh] max-w-full sm:max-w-[420px] lg:max-w-[34vw] bg-neutral-100"
             />
           </picture>
         </button>

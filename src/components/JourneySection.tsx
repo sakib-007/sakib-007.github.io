@@ -1,7 +1,7 @@
 import React from 'react';
 import { JOURNEY_CHAPTERS, PERSONAL_INFO } from '../data/cvData';
 
-/** Renders "**phrase**" as an editorial highlight. */
+/** Renders "**phrase**" as emphasis. */
 const renderRich = (text: string) =>
   text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**') ? (
@@ -20,21 +20,25 @@ export const JourneySection: React.FC = () => {
       aria-labelledby="journey-title"
       className="section-enter w-full h-full flex flex-col justify-center py-1 sm:py-2 lg:py-0 max-w-2xl xl:max-w-3xl"
     >
-      <h2 id="journey-title" className="sr-only">
-        Journey: from computer science student to AI product lead
+      <h2 id="journey-title" className="section-title">
+        {PERSONAL_INFO.tagline}
       </h2>
 
-      <ol className="flex flex-col gap-y-2.5 sm:gap-y-2 lg:gap-y-1.5 xl:gap-y-2">
+      <ol className="mt-6">
         {JOURNEY_CHAPTERS.map((chapter) => (
-          <li key={chapter.id} className="grid grid-cols-[3rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-x-3">
-            <span className="pt-[3px] font-mono text-[11.5px] sm:text-[12px] font-medium tracking-wider text-neutral-500 tabular-nums">
+          <li key={chapter.id} className="group grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-x-3">
+            <span className="text-[14px] leading-6 font-medium text-neutral-600 tabular-nums group-last:font-bold group-last:text-accent">
               {chapter.year}
             </span>
-            <div className="border-l border-neutral-200 pl-3 sm:pl-3.5">
-              <h3 className="font-title text-[16px] sm:text-[16.5px] xl:text-[17.5px] font-bold text-ink tracking-[-0.015em] leading-[1.25]">
+            <div className="relative border-l border-neutral-300 group-last:border-transparent pl-5 pb-4 group-last:pb-0">
+              <span
+                className="absolute -left-[4.5px] top-2 w-2 h-2 rounded-full bg-neutral-400 group-last:bg-accent-mark"
+                aria-hidden="true"
+              />
+              <h3 className="font-title text-[17px] font-bold text-ink leading-6">
                 {chapter.heading}
               </h3>
-              <p className="mt-0.5 text-[14px] xl:text-[14.5px] text-neutral-700 leading-[1.5] lg:leading-[1.42]">
+              <p className="text-[15px] text-neutral-700 leading-6">
                 {renderRich(chapter.content)}
               </p>
             </div>
@@ -42,10 +46,8 @@ export const JourneySection: React.FC = () => {
         ))}
       </ol>
 
-      <p className="mt-4 lg:mt-3 grid grid-cols-[3rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-x-3 text-[14px] text-neutral-800">
-        <span aria-hidden="true" className="pt-[3px] text-accent-mark font-bold">→</span>
-        <span>
-          Building AI for health, data products, or analytics at scale?{' '}
+      <p className="mt-6 text-[15px] text-neutral-800">
+        Building AI for health, data products, or analytics at scale?{' '}
           <a
             href={PERSONAL_INFO.linkedin}
             target="_blank"
@@ -54,7 +56,6 @@ export const JourneySection: React.FC = () => {
           >
             Let’s talk on LinkedIn
           </a>
-        </span>
       </p>
     </section>
   );

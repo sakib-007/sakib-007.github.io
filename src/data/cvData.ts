@@ -9,12 +9,11 @@ export const SITE_URL = 'https://sakib-007.github.io/';
 
 export const PERSONAL_INFO = {
   name: 'Sakib Hossain',
-  subtitle: 'Data · AI · Product',
   role: 'AI Product Lead & Data Analytics Manager',
   employer: 'BRAC',
   tagline: 'I turn messy data into AI products people actually use.',
   location: 'Dhaka, Bangladesh',
-  timezone: 'Dhaka · UTC+6',
+  timezone: 'UTC+6',
   github: 'https://github.com/sakib-007',
   linkedin: 'https://www.linkedin.com/in/sakib-hossain-260786212/',
   medium: 'https://medium.com/@sakibhossain_5300',
@@ -102,7 +101,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 ];
 
 export const ABOUT_ME_DATA = {
-  sectionTitle: 'About',
   subtitle: 'Data analyst turned AI product lead.',
   careerParagraph:
     'I’m the Manager of Data Analytics at BRAC, where I lead AI products for community health. Before that I was a Data Analyst at Grameenphone, Bangladesh’s largest telco, and an Associate Data Scientist at SSL Wireless in fintech.',
@@ -110,7 +108,6 @@ export const ABOUT_ME_DATA = {
     'I hold a B.Sc. in Computer Science and Engineering from BRAC University in Dhaka. I write about machine learning on LinkedIn and Medium, and I build open-source tools for analysts.',
   focus: ['AI product strategy', 'Health-tech', 'Data engineering', 'Analytics at scale', 'Machine learning'],
   openSource: {
-    sectionTitle: 'Open source',
     name: 'Sendrow',
     url: QUERYCOURIER_URL,
     description:

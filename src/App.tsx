@@ -5,6 +5,7 @@ import { AboutMeSection } from './components/AboutMeSection';
 import { SelectedWorksSection } from './components/SelectedWorksSection';
 import { PortraitView, PORTRAIT_ALT, PORTRAIT_SRC } from './components/PortraitView';
 import { WorkModal } from './components/WorkModal';
+import { CloseIcon } from './components/Icons';
 import { PERSONAL_INFO } from './data/cvData';
 import { useDialog } from './hooks/useDialog';
 import type { SectionId } from './types';
@@ -63,7 +64,7 @@ export default function App() {
   const lightboxRef = useDialog<HTMLDivElement>(isLightboxOpen, closeLightbox);
 
   return (
-    <div className="min-h-dvh w-full bg-paper text-ink flex flex-col overflow-x-hidden selection:bg-ink selection:text-white">
+    <div className="min-h-dvh w-full bg-paper text-ink flex flex-col overflow-x-hidden">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:text-sm"
@@ -75,9 +76,9 @@ export default function App() {
 
       <main
         id="main"
-        className="flex-1 w-full px-5 sm:px-10 lg:px-12 pt-6 sm:pt-4 flex flex-col lg:flex-row items-stretch justify-between gap-y-10 scroll-mt-4"
+        className="flex-1 w-full px-5 sm:px-10 lg:px-12 pt-8 lg:pt-6 flex flex-col lg:flex-row items-stretch justify-between gap-y-10 scroll-mt-4"
       >
-        <div key={activeSection} className="w-full lg:w-[58%] xl:w-[56%] flex flex-col justify-center lg:pb-2 z-10">
+        <div key={activeSection} className="w-full lg:w-[58%] xl:w-[56%] flex flex-col justify-center lg:pb-10 z-10">
           {activeSection === 'journey' && <JourneySection />}
           {activeSection === 'about' && <AboutMeSection />}
           {activeSection === 'works' && <SelectedWorksSection />}
@@ -92,7 +93,7 @@ export default function App() {
 
       {isLightboxOpen && (
         <div
-          className="overlay-enter fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out"
+          className="overlay-enter fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-zoom-out"
           onClick={closeLightbox}
         >
           <div
@@ -107,10 +108,10 @@ export default function App() {
             <button
               type="button"
               onClick={closeLightbox}
-              className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-black/40 text-white text-xl hover:bg-black/70 transition-colors cursor-pointer"
+              className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-black/40 text-white hover:bg-black/70 transition-colors cursor-pointer"
               aria-label="Close portrait"
             >
-              <span aria-hidden="true">✕</span>
+              <CloseIcon />
             </button>
             <picture>
               <source srcSet={PORTRAIT_SRC.webp} type="image/webp" />
